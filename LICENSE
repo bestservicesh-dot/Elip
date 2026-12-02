@@ -1,0 +1,25 @@
+Licence propriétaire — EliP / BSH
+
+Copyright (c) 2026 BSH — Best Services and House. Tous droits réservés.
+
+Éditeur de la plateforme EliP :
+  BSH — Best Services and House
+  Cotonou, Bénin
+  Téléphone / WhatsApp : +229 01 48 52 45 90
+  E-mail              : contact@bestservicesandhouse.site
+  Site web            : www.bestservicesandhouse.site
+
+Ce logiciel (« EliP — Gagnez en Publiant »), son code source, son schéma de
+base de données (dossier supabase/) et sa documentation sont la propriété
+exclusive de BSH — Best Services and House. Toute reproduction, distribution,
+modification ou utilisation commerciale sans autorisation écrite préalable est
+interdite.
+
+Les marques, logos et visuels fournis dans ce dépôt (dossier assets/ et
+docs/screenshots/) restent la propriété de leurs détenteurs respectifs.
+
+Les bibliothèques tierces utilisées (Flutter, provider, supabase_flutter,
+image_picker, file_picker, pdf, path_provider, url_launcher,
+shared_preferences) sont distribuées sous leurs licences respectives.
+
+Contact : contact@bestservicesandhouse.site · +229 01 48 52 45 90

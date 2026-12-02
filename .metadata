@@ -1,0 +1,4 @@
+version:
+  revision: "elip-1.0.0"
+  channel: "stable"
+project_type: app
