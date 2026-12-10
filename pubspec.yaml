@@ -1,7 +1,7 @@
 name: elip
 description: "EliP - Gagnez en Publiant. Plateforme publicitaire reliant entreprises, membres diffuseurs et editeur."
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.1.1+3
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -17,8 +17,13 @@ dependencies:
   path_provider: ^2.1.4
   url_launcher: ^6.3.0
   supabase_flutter: ^2.15.4
+  # Épinglé : app_links >= 6.4.1 et file_picker >= 10.3 utilisent le Flutter Gradle
+  # Plugin v2 (compileSdk = flutter.compileSdkVersion), incompatible avec Flutter 3.24.x.
+  app_links: 6.2.0
+  # Épinglé : compileSdk 34 (la 2.0.26+ cible l'API 35, hors du champ d'AGP 8.1)
+  flutter_plugin_android_lifecycle: 2.0.24
   image_picker: ^1.1.2
-  file_picker: ^11.0.3
+  file_picker: 10.2.0
 
 dev_dependencies:
   flutter_test:

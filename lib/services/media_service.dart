@@ -115,7 +115,7 @@ class MediaService {
   static Future<PickedMedia?> pickDocument() async {
     lastError = null;
     try {
-      final FilePickerResult? result = await FilePicker.pickFiles(
+      final FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: <String>['pdf', 'jpg', 'jpeg', 'png', 'webp', 'mp4', 'mov'],
         withData: true,

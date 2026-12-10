@@ -1,6 +1,6 @@
 # EliP — Documentation technique & fonctionnelle
 
-Version 1.1.0 · Flutter · Android · 2026
+Version 1.1.1 · Flutter · Android · 2026
 Éditeur : **BSH — Best Services and House** · +229 01 48 52 45 90 ·
 contact@bestservicesandhouse.site · www.bestservicesandhouse.site
 
@@ -522,6 +522,29 @@ Résultat attendu : `+38: All tests passed!`
 3. **Paiement Mobile Money automatique** : les retraits sont validés par l'admin puis payés manuellement
    (l'API MTN/Moov n'est pas branchée).
 4. **PDF** : enregistrés dans le dossier documents de l'appareil (pas de partage cloud automatique).
+
+---
+
+## 10 bis. Compatibilité Android & dépendances épinglées
+
+Flutter 3.24.5 embarque le *Flutter Gradle Plugin v1*. Les plugins dont le `android/build.gradle`
+utilise `compileSdk = flutter.compileSdkVersion` (plugin v2, apparu avec Flutter 3.29) ne peuvent pas
+être évalués et provoquent l'échec `Could not get unknown property 'flutter' …`.
+
+Versions retenues (et pourquoi) :
+
+| Paquet | Version | Contrainte amont | Choix |
+|---|---|---|---|
+| `app_links` | 6.2.0 | `supabase_flutter` exige `>=6.2.0 <8.0.0` | dernière version en style Gradle v1 (compileSdk 31, AGP 8.0.1) |
+| `file_picker` | 10.2.0 | direct | dernière version en style v1 (compileSdk 34) ; API `FilePicker.platform` |
+| `flutter_plugin_android_lifecycle` | 2.0.24 | transitive (image_picker) | compileSdk 34 au lieu de 35 |
+
+Vérification effectuée sur la chaîne complète : `flutter pub get`, `flutter analyze` (0 erreur),
+`flutter test` (38/38) **et** la phase de configuration Gradle (`./gradlew help` sur Gradle 8.3 /
+AGP 8.1.0 / JDK 17) qui évalue tous les plugins — c'est précisément l'étape qui échouait.
+
+Si le projet migre vers Flutter ≥ 3.29 : retirer les trois épinglages, passer AGP 8.7+,
+Gradle 8.9+, compileSdk/targetSdk 35, puis `flutter pub upgrade`.
 
 ---
 
