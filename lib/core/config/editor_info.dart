@@ -36,7 +36,7 @@ class EditorInfo {
       'www.bestservicesandhouse.site';
 
   /// Version applicative affichée dans les écrans « À propos ».
-  static const String appVersion = '1.1.1';
+  static const String appVersion = '1.1.2';
 
   /// Année de première publication.
   static const int firstReleaseYear = 2026;

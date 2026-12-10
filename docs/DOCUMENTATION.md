@@ -1,6 +1,6 @@
 # EliP — Documentation technique & fonctionnelle
 
-Version 1.1.1 · Flutter · Android · 2026
+Version 1.1.2 · Flutter · Android · 2026
 Éditeur : **BSH — Best Services and House** · +229 01 48 52 45 90 ·
 contact@bestservicesandhouse.site · www.bestservicesandhouse.site
 
@@ -536,12 +536,30 @@ Versions retenues (et pourquoi) :
 | Paquet | Version | Contrainte amont | Choix |
 |---|---|---|---|
 | `app_links` | 6.2.0 | `supabase_flutter` exige `>=6.2.0 <8.0.0` | dernière version en style Gradle v1 (compileSdk 31, AGP 8.0.1) |
-| `file_picker` | 10.2.0 | direct | dernière version en style v1 (compileSdk 34) ; API `FilePicker.platform` |
+| `file_picker` | 10.1.0 | direct | déclare `androidx.core:core:1.0.2` (résolu 1.13.1, minCompileSdk 34) ; la 10.2.0 déclare 1.15.0 ⇒ compileSdk 35 |
 | `flutter_plugin_android_lifecycle` | 2.0.24 | transitive (image_picker) | compileSdk 34 au lieu de 35 |
 
-Vérification effectuée sur la chaîne complète : `flutter pub get`, `flutter analyze` (0 erreur),
-`flutter test` (38/38) **et** la phase de configuration Gradle (`./gradlew help` sur Gradle 8.3 /
-AGP 8.1.0 / JDK 17) qui évalue tous les plugins — c'est précisément l'étape qui échouait.
+Deuxième famille d'échec (corrigée en 1.1.2) : la **métadonnée AAR**. Une dépendance peut exiger un
+`compileSdk` plus récent que celui du module qui la consomme. `file_picker 10.2.0` déclarait
+`androidx.core:core(-ktx):1.15.0` (`minCompileSdk=35`) alors que `:app` compile en 34 avec AGP 8.1.0 :
+
+```
+Dependency 'androidx.core:core:1.15.0' requires libraries and applications that
+depend on it to compile against version 35 or later of the Android APIs.
+:app is currently compiled against android-34.
+> Task :app:checkReleaseAarMetadata FAILED
+```
+
+Vérifications effectuées sur la chaîne complète (Gradle 8.3 / AGP 8.1.0 / JDK 17 / SDK 34) :
+
+| Étape | Résultat |
+|---|---|
+| `flutter pub get` | OK |
+| `flutter analyze` | 0 erreur |
+| `flutter test` | 38/38 |
+| `./gradlew help` (configuration de tous les plugins) | BUILD SUCCESSFUL |
+| `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` | `androidx.core:core` → **1.13.1**, `core-ktx` → **1.13.1**, `activity` → 1.9.3, `lifecycle` → 2.7.0 (tous `minCompileSdk ≤ 34`) |
+| `./gradlew :app:checkReleaseAarMetadata` | **BUILD SUCCESSFUL** (l'étape qui échouait en CI) |
 
 Si le projet migre vers Flutter ≥ 3.29 : retirer les trois épinglages, passer AGP 8.7+,
 Gradle 8.9+, compileSdk/targetSdk 35, puis `flutter pub upgrade`.

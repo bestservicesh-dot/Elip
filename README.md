@@ -297,7 +297,8 @@ seul `ElipBackend` est à réimplémenter.
 
 ## 7 bis. Dépendances épinglées (important pour le build Android)
 
-Trois paquets sont **volontairement figés** dans `pubspec.yaml`. Ne les mettez pas à jour
+Trois paquets sont **volontairement figés** dans `pubspec.yaml` (deux pour la syntaxe Gradle des
+plugins, un pour la version d'`androidx.core` qu'il déclare). Ne les mettez pas à jour
 sans migrer le projet vers **Flutter ≥ 3.29** : leurs versions récentes utilisent le
 *Flutter Gradle Plugin v2* (`compileSdk = flutter.compileSdkVersion`), qui n'existe pas
 dans Flutter 3.24 et fait échouer le build avec :
@@ -307,10 +308,14 @@ Could not get unknown property 'flutter' for extension 'android' of type Library
 > compileSdkVersion is not specified. Please add it to build.gradle
 ```
 
+Second cas, corrigé en 1.1.2 : un paquet peut aussi déclarer une bibliothèque AndroidX trop récente
+(`androidx.core 1.15.0` ⇒ compileSdk 35) et faire échouer `:app:checkReleaseAarMetadata` alors que
+la configuration Gradle, elle, passe.
+
 | Paquet | Version figée | Raison |
 |---|---|---|
 | `app_links` | `6.2.0` | dépendance transitive de `supabase_flutter` ; la 6.4.1+ exige le plugin Gradle v2 (compileSdk 34, AGP 8.0.1 : compatible) |
-| `file_picker` | `10.2.0` | la 10.3+ idem ; l'API `FilePicker.platform.pickFiles()` est celle utilisée dans `media_service.dart` |
+| `file_picker` | `10.1.0` | la 10.2.0+ déclare `androidx.core(-ktx) 1.15.0`, qui exige **compileSdk 35** → `:app:checkReleaseAarMetadata` échoue ; la 10.3+ ajoute en plus le plugin Gradle v2. L'API `FilePicker.platform.pickFiles()` est celle utilisée dans `media_service.dart` |
 | `flutter_plugin_android_lifecycle` | `2.0.24` | la 2.0.26+ compile en API 35, hors du champ d'AGP 8.1 |
 
 **Ne supprimez donc pas** ces lignes. Pour utiliser les dernières versions, passez d'abord à
@@ -370,7 +375,7 @@ et le parcours d'interface splash → connexion → navigation par onglets.
 
 <div align="center">
 
-**EliP v1.1.1** — « Gagnez en Publiant »
+**EliP v1.1.2** — « Gagnez en Publiant »
 Édité par **BSH — Best Services and House** — Cotonou, Bénin
 © 2026 BSH. Tous droits réservés.
 
